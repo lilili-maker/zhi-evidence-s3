@@ -1,33 +1,31 @@
 # ZhiEvidence（知证）
 
-An AI-powered knowledge intelligence and evidence reasoning platform.
+知证是知乎黑客松 S3「AI × 知识与探索」赛道的作品。输入一个有争议的问题，知证会检索知乎讨论和公开网络资料，整理不同观点，主动寻找反例与成立条件，并生成带出处的研究报告和证据图谱。
 
-ZhiEvidence 是知乎黑客松 S3 项目。用户提出一个研究问题，AI Agent 从知乎和互联网检索资料，提取不同观点，主动寻找反面证据，并用知识关系图和可追溯的报告呈现结论、来源和仍待验证的问题。
+- [在线体验](https://zhi-evidence-360179-14-1550825521.sh.run.tcloudbase.com/)
+- [项目介绍与实机演示](https://lilili-maker.github.io/zhi-evidence-demo-media/ZhiEvidence-competition-demo.mp4)
 
 ## 核心功能
 
-- 搜索知乎和互联网资料，保留标题、原始链接和来源信息。
-- 提取观点，对同一主张查找支持材料、反证和背景资料。
-- 通过知识关系图展示主张与证据的联系。
-- 生成研究报告，让读者从结论追溯到原始链接。
+- 同时搜索知乎和公开网络，保留标题、来源和原始链接。
+- 提取不同观点，针对每条观点追加检索，寻找反例、补充资料和成立条件。
+- 从报告引用打开证据卡与原文，或在图谱中沿观点、证据和来源查看同一份研究。
 
-## 技术栈与启动
+## 本地运行
 
-前端使用 Next.js App Router、React、TypeScript、Tailwind CSS、React Flow 和 Lucide，测试使用 Vitest。前端页面与组件放在 `app/` 和 `components/`，搜索与证据分析由 `server/` 接入，前后端共享类型放在 `types/`。
+使用 Node.js 22.12 或更新版本。复制 `.env.example` 为 `.env.local`，将 `RESEARCH_MODE` 设为 `mock`，即可在没有 API 凭据的情况下演示研究流程。
 
-在 Windows PowerShell 中进入项目根目录，执行 `npm.cmd ci` 和 `npm.cmd run dev`，然后打开 `http://localhost:3000`。示例报告和图谱可以直接查看。发起真实研究需要接通任务 API。详见 [开发指南](docs/DEVELOPMENT.md)。
+```sh
+npm ci
+npm run dev
+```
 
-- [协作流程](CONTRIBUTING.md)
-- [项目计划](docs/PROJECT_PLAN.md)
-- [前后端接口约定](docs/API_CONTRACT.md)
-- [????](https://zhi-evidence-360179-14-1550825521.sh.run.tcloudbase.com/)
-- [?????????](https://lilili-maker.github.io/zhi-evidence-demo-media/ZhiEvidence-competition-demo.mp4)
+启动后打开 <http://localhost:3000>。在 Windows PowerShell 中也可以用 `npm.cmd ci` 和 `npm.cmd run dev`。
 
-?? Node.js 22.12 ???????????????? .env.example ? .env.local?? RESEARCH_MODE ?? mock ?????? API ???????????
+要运行真实检索，将 `RESEARCH_MODE` 设为 `live`，并在服务端环境中填写自己的 `ZHIHU_ACCESS_SECRET` 和 `DEEPSEEK_API_KEY`。生产环境使用单实例常驻 Node.js，确认这一点后再设置 `RESEARCH_SINGLE_PROCESS_CONFIRMED=1`。
 
-    npm ci
-    npm run dev
+## 技术实现
 
-?? http://localhost:3000 ??????????? RESEARCH_MODE ?? live???????????????? Access Secret ? DeepSeek API Key???????????? Node.js?????????? RESEARCH_SINGLE_PROCESS_CONFIRMED=1?
+项目使用 Next.js App Router、React、TypeScript、Tailwind CSS、React Flow 和 Lucide。页面和组件位于 `app/` 和 `components/`，检索与研究流程位于 `server/`，共享类型位于 `types/`。测试使用 Vitest，可运行 `npm test`。
 
-?????? [???? API](docs/API_CONTRACT.md)?
+[研究任务 API 文档](docs/API_CONTRACT.md)
